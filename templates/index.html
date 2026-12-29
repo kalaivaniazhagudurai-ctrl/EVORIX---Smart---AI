@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EVORIX | Smart Task Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>EVORIX</span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                ◈ <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="tasks">
+                ▣ <span>My Tasks</span>
+            </button>
+
+            <button class="nav-item" data-page="calendar">
+                ▦ <span>Calendar</span>
+            </button>
+
+            <button class="nav-item" data-page="analytics">
+                ▥ <span>Analytics</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <h3>Work smarter.</h3>
+                <p>Stay focused and achieve more every day.</p>
+            </div>
+
+            <button class="nav-item settings-btn" data-page="settings">
+                ⚙ <span>Settings</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================
+             TOP BAR
+        ================================== -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="date-text" id="currentDate">
+                    Loading date...
+                </p>
+
+                <h2>Welcome back!</h2>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="clock" id="liveClock">
+                    00:00:00
+                </div>
+
+                <div class="notification-wrapper">
+
+                    <button
+                        class="icon-btn"
+                        id="notificationBtn"
+                        type="button"
+                        title="Notifications"
+                    >
+                        ♧
+                    </button>
+
+                    <div
+                        class="notification-panel"
+                        id="notificationPanel"
+                    >
+                        <strong>Notifications</strong>
+                        <p>Loading notifications...</p>
+                    </div>
+
+                </div>
+
+                <div class="profile-avatar" id="profileAvatar">
+                    E
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             DASHBOARD WELCOME
+        ================================== -->
+
+        <section class="welcome-section">
+
+            <div>
+                <p class="eyebrow">
+                    YOUR PRODUCTIVITY SPACE
+                </p>
+
+                <h1>
+                    Make today <span>count.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Organize your work. Focus on what matters. Achieve more.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">✦</div>
+
+        </section>
+
+
+        <!-- =================================
+             DASHBOARD STATISTICS
+        ================================== -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon">▣</span>
+                </div>
+
+                <h2 id="totalTasks">0</h2>
+                <p>All your tasks</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+
+                <h2 id="pendingTasks">0</h2>
+                <p>Waiting to be done</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>In Progress</span>
+                    <span class="stat-icon">◉</span>
+                </div>
+
+                <h2 id="progressTasks">0</h2>
+                <p>Currently working</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+
+                <h2 id="completedTasks">0</h2>
+                <p>Successfully finished</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             DASHBOARD CONTENT
+        ================================== -->
+
+        <section class="content-grid">
+
+
+            <!-- TASK PANEL -->
+
+            <div class="panel task-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">STAY ORGANIZED</p>
+                        <h2>My Tasks</h2>
+                    </div>
+
+                    <button
+                        class="primary-btn"
+                        id="addTaskBtn"
+                        type="button"
+                    >
+                        + Add Task
+                    </button>
+
+                </div>
+
+
+                <!-- TASK FORM -->
+
+                <div class="task-form" id="taskForm">
+
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="What needs to be done?"
+                        maxlength="200"
+                    >
+
+                    <div class="form-row">
+
+                        <select id="taskPriority">
+
+                            <option value="High">
+                                High Priority
+                            </option>
+
+                            <option value="Medium" selected>
+                                Medium Priority
+                            </option>
+
+                            <option value="Low">
+                                Low Priority
+                            </option>
+
+                        </select>
+
+                        <input
+                            type="date"
+                            id="taskDate"
+                        >
+
+                    </div>
+
+                    <button
+                        class="primary-btn save-btn"
+                        id="saveTaskBtn"
+                        type="button"
+                    >
+                        Save Task
+                    </button>
+
+                </div>
+
+
+                <!-- TASK LIST -->
+
+                <div class="task-list" id="taskList">
+
+                    <p class="empty-state">
+                        Your tasks will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SMART ASSISTANT -->
+
+            <div class="panel focus-panel">
+
+                <p class="eyebrow">SMART ASSISTANT</p>
+
+                <h2>EVORIX AI</h2>
+
+                <div class="ai-orb">✦</div>
+
+                <p>Your productivity assistant is ready.</p>
+
+
+                <div class="assistant-input">
+
+                    <input
+                        type="text"
+                        id="assistantInput"
+                        placeholder="Ask or create a task..."
+                    >
+
+                    <button
+                        id="micBtn"
+                        title="Voice Assistant"
+                        type="button"
+                    >
+                        🎤
+                    </button>
+
+                    <button
+                        id="assistantSend"
+                        title="Send"
+                        type="button"
+                    >
+                        ➤
+                    </button>
+
+                </div>
+
+
+                <p class="assistant-hint" id="assistantHint">
+                    Try: "Show my pending tasks"
+                </p>
+
+                <p class="assistant-hint" id="voiceStatus">
+                    Voice assistant is ready.
+                </p>
+
+                <button
+                    type="button"
+                    id="voiceToggleBtn"
+                    class="voice-toggle-btn"
+                >
+                    🔊 Voice: ON
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CALENDAR PAGE
+        ================================== -->
+
+        <section
+            class="calendar-panel"
+            id="calendarPage"
+            style="display:none;"
+        >
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">PLAN YOUR SCHEDULE</p>
+                    <h2>Task Calendar</h2>
+                </div>
+
+            </div>
+
+
+            <div class="calendar-header">
+
+                <button type="button" id="prevMonth">
+                    ❮
+                </button>
+
+                <h2 id="calendarMonth">
+                    Month Year
+                </h2>
+
+                <button type="button" id="nextMonth">
+                    ❯
+                </button>
+
+            </div>
+
+
+            <div class="calendar-weekdays">
+
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+
+            </div>
+
+
+            <div class="calendar-days" id="calendarDays"></div>
+
+
+            <div class="calendar-task-list">
+
+                <h3 id="selectedDateTitle">
+                    Tasks
+                </h3>
+
+                <div id="calendarTasks">
+
+                    <p class="empty-state">
+                        Select a date to view tasks.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             ANALYTICS PAGE
+        ================================== -->
+
+        <section
+            class="analytics-page"
+            id="analyticsPage"
+            style="display:none;"
+        >
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">PRODUCTIVITY INSIGHTS</p>
+                    <h2>Task Analytics</h2>
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <div class="analytics-summary">
+
+                <div class="analytics-card">
+                    <p>Total Tasks</p>
+                    <h2 id="analyticsTotal">0</h2>
+                </div>
+
+                <div class="analytics-card">
+                    <p>Completion Rate</p>
+                    <h2 id="completionRate">0%</h2>
+                </div>
+
+                <div class="analytics-card">
+                    <p>Completed Tasks</p>
+                    <h2 id="analyticsCompleted">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+
+                <!-- STATUS ANALYTICS -->
+
+                <div class="panel analytics-panel">
+
+                    <p class="eyebrow">TASK STATUS</p>
+                    <h2>Progress Overview</h2>
+
+
+                    <div class="analytics-bar-item">
+
+                        <div>
+                            <span>Pending</span>
+                            <strong id="analyticsPendingCount">0</strong>
+                        </div>
+
+                        <div class="analytics-track">
+                            <div
+                                class="analytics-fill pending-fill"
+                                id="pendingBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-bar-item">
+
+                        <div>
+                            <span>In Progress</span>
+                            <strong id="analyticsProgressCount">0</strong>
+                        </div>
+
+                        <div class="analytics-track">
+                            <div
+                                class="analytics-fill progress-fill"
+                                id="progressBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-bar-item">
+
+                        <div>
+                            <span>Completed</span>
+                            <strong id="analyticsCompletedCount">0</strong>
+                        </div>
+
+                        <div class="analytics-track">
+                            <div
+                                class="analytics-fill completed-fill"
+                                id="completedBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRIORITY ANALYTICS -->
+
+                <div class="panel analytics-panel">
+
+                    <p class="eyebrow">PRIORITY DISTRIBUTION</p>
+                    <h2>Task Priorities</h2>
+
+
+                    <div class="analytics-bar-item">
+
+                        <div>
+                            <span>High Priority</span>
+                            <strong id="highPriorityCount">0</strong>
+                        </div>
+
+                        <div class="analytics-track">
+                            <div
+                                class="analytics-fill high-fill"
+                                id="highPriorityBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-bar-item">
+
+                        <div>
+                            <span>Medium Priority</span>
+                            <strong id="mediumPriorityCount">0</strong>
+                        </div>
+
+                        <div class="analytics-track">
+                            <div
+                                class="analytics-fill medium-fill"
+                                id="mediumPriorityBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-bar-item">
+
+                        <div>
+                            <span>Low Priority</span>
+                            <strong id="lowPriorityCount">0</strong>
+                        </div>
+
+                        <div class="analytics-track">
+                            <div
+                                class="analytics-fill low-fill"
+                                id="lowPriorityBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="analytics-message" id="analyticsMessage">
+                Your productivity insights will appear here.
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SETTINGS PAGE
+        ================================== -->
+
+        <section
+            class="settings-page"
+            id="settingsPage"
+            style="display:none;"
+        >
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
+
+                    <h2>Settings</h2>
+
+                    <p class="welcome-description">
+                        Manage your EVORIX preferences.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE SETTINGS -->
+
+            <div class="panel settings-panel">
+
+                <p class="eyebrow">PROFILE</p>
+
+                <h2>Profile Settings</h2>
+
+                <div class="settings-option">
+
+                    <div>
+                        <h3>Your Name</h3>
+
+                        <p>
+                            Set the name displayed in your workspace.
+                        </p>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="profileName"
+                        placeholder="Enter your name"
+                        maxlength="40"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- THEME SETTINGS -->
+
+            <div class="panel settings-panel">
+
+                <p class="eyebrow">APPEARANCE</p>
+
+                <h2>Theme Preferences</h2>
+
+                <div class="settings-option">
+
+                    <div>
+                        <h3>Theme</h3>
+
+                        <p>
+                            Choose the appearance of your workspace.
+                        </p>
+                    </div>
+
+                    <select id="themeSelect">
+
+                        <option value="dark">
+                            Dark Theme
+                        </option>
+
+                        <option value="light">
+                            Light Theme
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- VOICE SETTINGS -->
+
+            <div class="panel settings-panel">
+
+                <p class="eyebrow">ASSISTANT</p>
+
+                <h2>Voice Preferences</h2>
+
+                <div class="settings-option">
+
+                    <div>
+                        <h3>Assistant Voice</h3>
+
+                        <p>
+                            Enable or disable spoken assistant responses.
+                        </p>
+                    </div>
+
+                    <label class="settings-switch">
+
+                        <input
+                            type="checkbox"
+                            id="settingsVoiceToggle"
+                            checked
+                        >
+
+                        <span class="settings-switch-slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVE SETTINGS -->
+
+            <div class="settings-actions">
+
+                <button
+                    class="primary-btn"
+                    id="saveSettingsBtn"
+                    type="button"
+                >
+                    Save Preferences
+                </button>
+
+                <p
+                    id="settingsMessage"
+                    class="assistant-hint"
+                >
+                    Your preferences are saved on this device.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer>
+            EVORIX © 2026 · Built for smarter productivity.
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+<script src="{{ url_for('static', filename='script.js') }}?v=6"></script>
+
+</body>
+</html>
